@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ApplyVault</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <img class="logo" src="../icons/icon48.png" alt="" width="36" height="36" />
+        <div class="brand">
+          <h1>ApplyVault</h1>
+          <p class="tagline">Autofill &amp; answer vault</p>
+        </div>
+        <span class="local-chip" title="Everything stays on this device">Local</span>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="ApplyVault sections">
+        <button class="tab active" id="tab-btn-fill" type="button" role="tab" data-tab="fill" aria-selected="true" aria-controls="panel-fill">Autofill</button>
+        <button class="tab" id="tab-btn-profile" type="button" role="tab" data-tab="profile" aria-selected="false" aria-controls="panel-profile" tabindex="-1">Profile</button>
+        <button class="tab" id="tab-btn-vault" type="button" role="tab" data-tab="vault" aria-selected="false" aria-controls="panel-vault" tabindex="-1">
+          Answers <span id="vault-count" class="tab-count">0</span>
+        </button>
+      </nav>
+
+      <main class="panels">
+        <section id="panel-fill" class="panel" role="tabpanel" aria-labelledby="tab-btn-fill">
+          <div class="hero">
+            <div class="hero-kicker">Autofill + answer vault</div>
+            <h2 class="hero-title">Stop retyping every application.</h2>
+            <p class="hero-sub">Fills empty fields from your saved Profile and reusable Answers. Review, fix and submit yourself.</p>
+          </div>
+
+          <button id="fill-btn" class="btn primary big" type="button">Autofill this page</button>
+          <div id="fill-status" class="status" role="status" aria-live="polite" data-tone="neutral">Open a job application, then click Autofill.</div>
+
+          <div id="result" class="result" hidden>
+            <div id="chips" class="chips"></div>
+            <div id="pending-note" class="pending-note" hidden></div>
+          </div>
+
+          <div id="needs-wrap" class="needs-wrap" hidden>
+            <div class="needs-head">
+              <h3 id="needs-title" class="needs-title">Needs answers</h3>
+              <span class="needs-sub">Saved once, reused next time.</span>
+            </div>
+            <div id="need-list" class="need-list"></div>
+            <div id="needs-more" class="needs-more" hidden></div>
+          </div>
+
+          <p class="note">
+            Private by design: profile and answers stay in <code>chrome.storage.local</code> on this device. Pages are only read when you press Autofill. No account, no server, no AI.
+          </p>
+        </section>
+
+        <section id="panel-profile" class="panel" role="tabpanel" aria-labelledby="tab-btn-profile" hidden>
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Profile</h2>
+              <p class="panel-sub">Your basics — filled into applications.</p>
+            </div>
+            <span id="profile-saved" class="saved-chip" role="status" aria-live="polite" data-busy="false" data-error="false">Saved</span>
+          </div>
+          <div id="profile-form" class="profile-form" role="form" aria-label="Profile"></div>
+        </section>
+
+        <section id="panel-vault" class="panel" role="tabpanel" aria-labelledby="tab-btn-vault" hidden>
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Answer vault</h2>
+              <p class="panel-sub">Write once, reuse on every application.</p>
+            </div>
+            <button id="add-answer-btn" class="btn small" type="button">+ Add answer</button>
+          </div>
+
+          <form id="vault-form" class="vault-form" autocomplete="off" novalidate hidden>
+            <h3 id="vault-form-title" class="vault-form-title">New answer</h3>
+
+            <label class="field-label" for="vault-question">Question</label>
+            <input id="vault-question" name="question" type="text" placeholder="e.g. Why do you want to work here?" />
+
+            <label class="field-label" for="vault-answer">Your answer</label>
+            <textarea id="vault-answer" name="answer" rows="4" placeholder="Write it once the way you want it sent."></textarea>
+
+            <label class="field-label" for="vault-keywords">Keywords <span class="opt">optional — helps match paraphrased questions</span></label>
+            <input id="vault-keywords" name="keywords" type="text" placeholder="why, motivation, interested in this role" />
+
+            <div id="vault-form-error" class="form-error" role="alert" hidden></div>
+            <div class="form-actions">
+              <button id="vault-save" class="btn primary small" type="submit">Save answer</button>
+              <button id="vault-cancel" class="btn ghost small" type="button">Cancel</button>
+            </div>
+          </form>
+
+          <div id="vault-msg" class="vault-msg" role="status" hidden></div>
+          <div id="vault-list" class="vault-list"></div>
+
+          <div id="vault-empty" class="empty">
+            <div class="empty-mark" aria-hidden="true">?</div>
+            <div class="empty-title">No saved answers yet</div>
+            <p class="empty-sub">
+              Add the essay questions you keep retyping — “Why this role?”, “Tell us about yourself”, “How did you hear about us?” — and ApplyVault fills them next time.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="fields.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
