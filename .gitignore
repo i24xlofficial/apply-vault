@@ -1,0 +1,13 @@
+# Chrome-generated unpacked-extension metadata
+_metadata/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local packaging artifacts
+*.zip
+*.crx
+*.pem
+dist/
